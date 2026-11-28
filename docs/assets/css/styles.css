@@ -979,57 +979,5 @@ em { font-style: italic; }
   .js .reveal { opacity: 1; transform: none; }
 }
 
-/* ==========================================================================
-   Jai's photos (hero + about) and consultation form actions
-   ========================================================================== */
-.hero-visual { padding: 0; }
-.hero-photo {
-  position: relative; margin: 0 0 0 auto; width: 80%; overflow: hidden;
-  aspect-ratio: 4 / 5; border-radius: 10px;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.65);
-}
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(43, 42, 37, 0.35), transparent 40%); pointer-events: none; }
-.hero-visual:hover .hero-photo img { transform: scale(1.03); }
-/* card sits below-left, overlapping only the photo's empty bottom-left corner */
-.hero-visual .day-card { position: relative; width: 64%; min-width: 270px; margin-top: -30%; padding: 18px 20px; }
-.hero-visual .day-title { font-size: 26px; }
-.hero-visual .tag { padding: 4px 10px; font-size: 11.5px; }
-.hero-visual .meals { margin-top: 12px; }
-.hero-visual .meals li { padding: 9px 0; grid-template-columns: 46px 1fr; }
-.hero-visual .meal-time { font-size: 20px; }
-.hero-visual .meal-name { font-size: 10.5px; }
-.hero-visual .meal-food { font-size: 14.5px; }
-.hero-visual .day-foot { margin-top: 4px; padding-top: 10px; font-size: 11.5px; }
-.hero-visual .chip-a { top: 22px; left: auto; right: -14px; }
-.hero-visual .chip-b { top: 78px; bottom: auto; right: -14px; }
-.hero-visual:hover .day-card { transform: translateY(-6px); }
-
-.about-media { position: relative; padding-bottom: 140px; }
-.about-photo { margin: 0; width: 78%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-lg); }
-.about-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
-.about-media:hover .about-photo img { transform: scale(1.03); }
-.about-media .about-quote { position: absolute; right: 0; bottom: 0; width: 62%; padding: 28px 30px; }
-.about-media .quote-mark { width: 28px; height: 28px; }
-.about-media .quote-text { margin-top: 10px; font-size: clamp(30px, 3vw, 40px); }
-.about-media .quote-by { margin-top: 10px; }
-.about-media .stats { margin-top: 22px; padding-top: 18px; gap: 10px; }
-.about-media .stats dd { font-size: 32px; }
-.about-media .stats dt { font-size: 11.5px; }
-
+/* Consultation form buttons */
 .form-actions { display: grid; gap: 10px; }
-
-@media (max-width: 960px) {
-  .hero-visual { max-width: 480px; }
-  .about-media { max-width: 560px; }
-}
-
-@media (max-width: 640px) {
-  .hero-visual { padding: 0; max-width: none; }
-  .hero-photo { width: 100%; }
-  .hero-visual .day-card { width: calc(100% - 24px); min-width: 0; margin: -90px 0 0 auto; }
-  .hero-visual .chip-a, .hero-visual .chip-b { right: 10px; }
-  .about-media { padding-bottom: 0; }
-  .about-photo { width: 100%; }
-  .about-media .about-quote { position: relative; right: auto; bottom: auto; width: calc(100% - 24px); margin: -90px 0 0 auto; padding: 24px; }
-}
