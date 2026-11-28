@@ -13,7 +13,7 @@ The website for **Jai Bhattal, Online Fitness & Nutrition Coach**: a fast, singl
 | `docs/assets/css/styles.css` | Theme: colours, fonts, layout |
 | `docs/assets/js/main.js` | WhatsApp links, mobile menu, certificate viewer, form, calorie calculator |
 | `docs/assets/img/certificates/` | Certificate images shown on the site |
-| `docs/assets/img/photos/` | Stock photos (hero and method cards) |
+| `docs/assets/img/photos/` | Jai's photos (hero, About) and stock photos (hero background, method cards) |
 | `docs/assets/img/og-image.jpg` | Preview image when the link is shared on WhatsApp or social media |
 | `instagram-screenshots/`, `photo_*.jpg`, `*.pdf` | Source material (not part of the site) |
 
@@ -63,7 +63,9 @@ The percentages, protein ranges and food list are at the top of the calculator c
 
 ## Photo credits
 
-Free stock photos from Pexels, free for commercial use with no attribution required ([Pexels licence](https://www.pexels.com/license/)). Replace them with real photos of Jai and his clients when available.
+`jai-hero.jpg` and `jai-about.jpg` are Jai's own photos, supplied for the website (re-saved without camera or location data).
+
+The other photos are free stock photos from Pexels, free for commercial use with no attribution required ([Pexels licence](https://www.pexels.com/license/)).
 
 | File | Source |
 | --- | --- |
@@ -77,6 +79,7 @@ Free stock photos from Pexels, free for commercial use with no attribution requi
 | To change | Where |
 | --- | --- |
 | WhatsApp number | `WHATSAPP_NUMBER` at the top of `docs/assets/js/main.js` |
+| Email for the consultation form | `EMAIL` at the top of `docs/assets/js/main.js` (currently jai.bhattal.fitness@gmail.com) |
 | Phone and email shown on the page | "CONTACT / FORM" and "FOOTER" sections of `docs/index.html` |
 | Prices or plan features | "PLANS" section of `docs/index.html`, and the `makesOffer` prices near the top |
 | Certificates | Add the image to `docs/assets/img/certificates/` and copy one `<button class="cert">` block in the "CERTIFICATES" section |
@@ -87,8 +90,7 @@ These are written from the plans PDF, certificates and Instagram profile. Please
 
 - [ ] **WhatsApp number:** the site uses +91 90342 80004 from the plans PDF.
 - [ ] **Plan features:** each plan lists "personalised home-food diet, personalised training plan, plan adjustments as you progress, direct guidance from Jai". Add check-in frequency, calls and so on if they are included.
-- [ ] **Free consultation?** If the first chat is free, say so on the buttons ("Book a free consultation"). It usually brings more enquiries.
 - [ ] **Credentials:** the site shows only certificates that were uploaded. Add ACE-FNS, NASM-CPT, ISSA and the renewed ACE-CPT once their certificates are uploaded.
 - [ ] **Sample day (hero):** the meals are an illustration of a home-food plan; Jai should approve them.
-- [ ] **Photos:** add a good photo of Jai (About section) and transformation photos, only with each client's permission.
+- [ ] **Photos:** Jai's photos are in. Add client transformation photos, only with each client's permission.
 - [ ] **Testimonials:** add real client reviews when available.

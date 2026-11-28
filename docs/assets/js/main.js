@@ -6,6 +6,7 @@
      Settings: change the WhatsApp number here (country code, no + or spaces)
      ------------------------------------------------------------------ */
   var WHATSAPP_NUMBER = "919034280004";
+  var EMAIL = "jai.bhattal.fitness@gmail.com";
 
   document.documentElement.classList.add("js");
 
@@ -188,23 +189,22 @@
     }
   });
 
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
+  function nameIsValid() {
+    if (val("name")) return true;
+    nameInput.setAttribute("aria-invalid", "true");
+    nameInput.setAttribute("aria-describedby", "f-name-error");
+    nameError.textContent = "Please enter your name so Jai knows who's messaging.";
+    nameInput.focus();
+    return false;
+  }
 
-    if (!val("name")) {
-      nameInput.setAttribute("aria-invalid", "true");
-      nameInput.setAttribute("aria-describedby", "f-name-error");
-      nameError.textContent = "Please enter your name so Jai knows who's messaging.";
-      nameInput.focus();
-      return;
-    }
-
+  function consultationLines() {
     var lines = [
-      "Hi Jai! I'd like to start my transformation.",
+      "Hi Jai! I'd like to book a free consultation.",
       "",
       "Name: " + val("name")
     ];
-    var optional = [
+    [
       ["Age", val("age")],
       ["City", val("city")],
       ["Goal", val("goal")],
@@ -212,14 +212,31 @@
       ["Weight", val("weight")],
       ["Food", val("food")],
       ["Health / injuries", val("health")],
-      ["Plan", val("plan")]
-    ];
-    optional.forEach(function (pair) {
+      ["Plan", val("plan")],
+      ["Best time to talk", val("time")],
+      ["Talk on", val("mode")]
+    ].forEach(function (pair) {
       if (pair[1]) lines.push(pair[0] + ": " + pair[1]);
     });
+    return lines;
+  }
 
-    window.open(waLink(lines.join("\n")), "_blank", "noopener");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!nameIsValid()) return;
+    window.open(waLink(consultationLines().join("\n")), "_blank", "noopener");
   });
+
+  var emailButton = document.getElementById("send-email");
+  if (emailButton) {
+    // The link's address is filled in at the moment it's tapped, so the email app opens with everything written.
+    emailButton.addEventListener("click", function (e) {
+      if (!nameIsValid()) { e.preventDefault(); return; }
+      var subject = "Free consultation request: " + val("name");
+      var body = consultationLines().join("\r\n");
+      emailButton.setAttribute("href", "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
+    });
+  }
 
   /* ---------- Calorie, protein & BMI calculator ----------
      Calories: Mifflin-St Jeor equation x activity factor.
