@@ -12,6 +12,9 @@ The website for **Jai Bhattal, Online Fitness & Nutrition Coach**: a fast, singl
 | `docs/index.html` | The whole page: all text and sections |
 | `docs/assets/css/styles.css` | Theme: colours, fonts, layout |
 | `docs/assets/js/main.js` | WhatsApp links, mobile menu, certificate viewer, form, calorie calculator |
+| `docs/blog/` | Blog list page and article pages (generated, see below) |
+| `docs/assets/img/blog/` | Blog header photos |
+| `tools/build_blog.py` | Builds the blog pages |
 | `docs/assets/img/certificates/` | Certificate images shown on the site |
 | `docs/assets/img/photos/` | Stock photos (hero and method cards) |
 | `docs/assets/img/og-image.jpg` | Preview image when the link is shared on WhatsApp or social media |
@@ -61,6 +64,14 @@ The "Free tool" section works out daily calories, protein, BMI and a healthy wei
 
 The percentages, protein ranges and food list are at the top of the calculator code in `docs/assets/js/main.js` (`GOALS` and `FOODS`).
 
+## Blog
+
+The blog lives in `docs/blog/`. The pages are built by `tools/build_blog.py`, which copies the menu, footer and icons from `docs/index.html`, so the blog always matches the homepage.
+
+- **Add or edit an article:** edit the `POSTS` list in `tools/build_blog.py`, put a 1600×1000 header photo at `docs/assets/img/blog/<slug>.jpg`, then run `python3 tools/build_blog.py`.
+- **After changing the homepage menu or footer:** run the script again so the blog pages pick up the change.
+- The four starter articles were drafted from published research (sources are listed at the end of each). Jai should read and approve them before going live.
+
 ## Photo credits
 
 Free stock photos from Pexels, free for commercial use with no attribution required ([Pexels licence](https://www.pexels.com/license/)).
@@ -71,6 +82,10 @@ Free stock photos from Pexels, free for commercial use with no attribution requi
 | `home-cooking.jpg` | [A woman cooking Indian food](https://www.pexels.com/photo/a-woman-cooking-indian-food-3531700/) |
 | `paneer-curry.jpg` | [Food in a ceramic bowl on a wooden board](https://www.pexels.com/photo/food-in-a-ceramic-bowl-on-a-wooden-board-12737805/) |
 | `dumbbells.jpg` | [Two dumbbells on a black yoga mat](https://www.pexels.com/photo/close-up-photo-of-two-dumbbells-on-black-yoga-mat-8032748/) |
+| `blog/protein-from-home-food.jpg` | Same Pexels photo as `paneer-curry.jpg`, larger crop |
+| `blog/do-you-need-whey-protein.jpg` | Same Pexels photo as `home-cooking.jpg`, larger crop |
+| `blog/does-gym-stop-height.jpg` | Same Pexels photo as `dumbbells.jpg`, larger crop |
+| `blog/muscle-loss-after-30.jpg` | [A dumbbell bar loaded with weight plates](https://www.pexels.com/photo/a-dumbbell-bar-loaded-with-weight-plates-on-the-floor-at-the-gym-bodybuilding-equipment-on-a-clean-background-with-empty-space-for-text-fitness-weight-training-or-healthy-lifestyle-conc-17092539/) |
 
 ## Common edits
 
@@ -92,3 +107,4 @@ These are written from the plans PDF, certificates and Instagram profile. Please
 - [ ] **Sample day (hero):** the meals are an illustration of a home-food plan; Jai should approve them.
 - [ ] **Photos:** add a good photo of Jai (About section) and transformation photos, only with each client's permission.
 - [ ] **Testimonials:** add real client reviews when available.
+- [ ] **Blog articles:** Jai should read the four starter articles and the myth/fact cards and approve the wording.

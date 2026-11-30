@@ -126,6 +126,7 @@
 
   /* ---------- Certificates: lightbox ---------- */
   var lb = document.getElementById("lightbox");
+  if (lb) { // only on pages with the certificate gallery
   var lbImg = lb.querySelector("img");
   var lbCap = lb.querySelector("figcaption");
   var current = 0;
@@ -168,11 +169,13 @@
     if (e.key === "ArrowLeft") show(current - 1);
     if (e.key === "ArrowRight") show(current + 1);
   });
+  }
 
   /* ---------- Enquiry form → WhatsApp ---------- */
   var form = document.getElementById("enquiry-form");
   var nameInput = document.getElementById("f-name");
   var nameError = document.getElementById("f-name-error");
+  if (form) { // only on the page with the consultation form
 
   function val(name) {
     var el = form.elements[name];
@@ -236,6 +239,8 @@
       var body = consultationLines().join("\r\n");
       emailButton.setAttribute("href", "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
     });
+  }
+
   }
 
   /* ---------- Calorie, protein & BMI calculator ----------
