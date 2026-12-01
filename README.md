@@ -16,6 +16,7 @@ The website for **Jai Bhattal, Online Fitness & Nutrition Coach**: a fast, singl
 | `docs/assets/img/blog/` | Blog header photos |
 | `tools/build_blog.py` | Builds the blog pages |
 | `docs/assets/video/` | Client video stories (compressed) and their cover images |
+| `docs/assets/downloads/` | Free 7-day meal plan PDF and coaching plans PDF |
 | `docs/assets/img/certificates/` | Certificate images shown on the site |
 | `docs/assets/img/photos/` | Stock photos (hero and method cards) |
 | `docs/assets/img/og-image.jpg` | Preview image when the link is shared on WhatsApp or social media |
@@ -112,6 +113,7 @@ Free stock photos from Pexels, free for commercial use with no attribution requi
 | Email for the consultation form | `EMAIL` at the top of `docs/assets/js/main.js` (currently jai.bhattal.fitness@gmail.com) |
 | Phone and email shown on the page | "CONTACT / FORM" and "FOOTER" sections of `docs/index.html` |
 | Prices or plan features | "PLANS" section of `docs/index.html`, and the `makesOffer` prices near the top |
+| Free meal plan or plans PDF | Replace the file in `docs/assets/downloads/` (keep the same file name) |
 | Certificates | Add the image to `docs/assets/img/certificates/` and copy one `<button class="cert">` block in the "CERTIFICATES" section |
 
 ## Confirm before going live
@@ -119,8 +121,8 @@ Free stock photos from Pexels, free for commercial use with no attribution requi
 These are written from the plans PDF, certificates and Instagram profile. Please check them with Jai:
 
 - [ ] **WhatsApp number:** the site uses +91 90342 80004 from the plans PDF.
-- [ ] **Plan features:** each plan lists "personalised home-food diet, personalised training plan, plan adjustments as you progress, direct guidance from Jai". Add check-in frequency, calls and so on if they are included.
-- [ ] **Credentials:** the site shows only certificates that were uploaded. Add ACE-FNS, NASM-CPT, ISSA and the renewed ACE-CPT once their certificates are uploaded.
+- [ ] **Plan wording:** the plans now use Jai's own coaching-plans PDF (Dec 2026). Promises such as "feel the difference within 10 days" and the diabetes, fatty liver and ACL rehab support should stay worded as support alongside a doctor or physio, not as guaranteed outcomes.
+- [ ] **Credentials:** the site shows only certificates that were uploaded. Jai's PDFs also list ACE-FNS, NASM-CPT and AHA CPR & AED; upload those certificates (and the renewed ACE-CPT) so the site can show them.
 - [ ] **Sample day (hero):** the meals are an illustration of a home-food plan; Jai should approve them.
 - [ ] **Photos:** add a good photo of Jai (About section) and transformation photos, only with each client's permission.
 - [ ] **Client videos:** confirm each client is happy for their video to be on the website.

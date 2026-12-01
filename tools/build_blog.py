@@ -65,6 +65,7 @@ POSTS = [
   <li><strong>Dinner:</strong> soya chunk curry (30 g dry soya), a katori of dal and a bowl of dahi: about 28 g</li>
 </ul>
 <p>That's roughly 97 g, from food your family already eats. Eat eggs or chicken? Swap the paneer for 2 eggs (about 12 g) or 100 g of cooked chicken breast (about 31 g).</p>
+<p>Want a ready-made week to follow? <a href="../assets/downloads/jai-bhattal-7-day-meal-plan.pdf" target="_blank" rel="noopener">Download Jai's free 7-day meal plan (PDF)</a>, with veg and non-veg options and raw-weight portions.</p>
 
 <h2>Simple ways to eat more protein</h2>
 <ul>
