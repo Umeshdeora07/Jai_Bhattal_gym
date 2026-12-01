@@ -15,6 +15,7 @@ The website for **Jai Bhattal, Online Fitness & Nutrition Coach**: a fast, singl
 | `docs/blog/` | Blog list page and article pages (generated, see below) |
 | `docs/assets/img/blog/` | Blog header photos |
 | `tools/build_blog.py` | Builds the blog pages |
+| `docs/assets/video/` | Client video stories (compressed) and their cover images |
 | `docs/assets/img/certificates/` | Certificate images shown on the site |
 | `docs/assets/img/photos/` | Stock photos (hero and method cards) |
 | `docs/assets/img/og-image.jpg` | Preview image when the link is shared on WhatsApp or social media |
@@ -72,6 +73,22 @@ The blog lives in `docs/blog/`. The pages are built by `tools/build_blog.py`, wh
 - **After changing the homepage menu or footer:** run the script again so the blog pages pick up the change.
 - The four starter articles were drafted from published research (sources are listed at the end of each). Jai should read and approve them before going live.
 
+## Client video stories
+
+Three client videos play in the Results section ("In their own words"). They are compressed for the web (H.264/AAC, about 2–6 MB each) and only download when a visitor taps play.
+
+| File | Source video | Notes |
+| --- | --- | --- |
+| `client-story-home-food.mp4` | WhatsApp video, 30 Nov 2026, 11:31:59 | Full video |
+| `client-story-14kg.mp4` | `5j.mp4` | Full video |
+| `client-story-physique.mp4` | `6.mp4` | Trimmed at 28.4 s to remove the YouTube "Subscribe" ending |
+
+Not used: `7.mp4` (Jai's exercise demo, not a review), `8.mp4` (hard to follow without sound), the 11:30:53 WhatsApp video (shows a photo of Jai) and `4.mp4` (claims about blood sugar and medicines, which are medical claims).
+
+To add or replace a video: compress it with
+`ffmpeg -i input.mp4 -vf "scale=540:960,format=yuv420p" -c:v libx264 -preset slow -crf 28 -profile:v main -c:a aac -b:a 96k -movflags +faststart docs/assets/video/<name>.mp4`,
+save a cover image in `docs/assets/video/posters/`, and copy one `<figure class="story">` block in the Results section of `docs/index.html`.
+
 ## Photo credits
 
 Free stock photos from Pexels, free for commercial use with no attribution required ([Pexels licence](https://www.pexels.com/license/)).
@@ -106,5 +123,6 @@ These are written from the plans PDF, certificates and Instagram profile. Please
 - [ ] **Credentials:** the site shows only certificates that were uploaded. Add ACE-FNS, NASM-CPT, ISSA and the renewed ACE-CPT once their certificates are uploaded.
 - [ ] **Sample day (hero):** the meals are an illustration of a home-food plan; Jai should approve them.
 - [ ] **Photos:** add a good photo of Jai (About section) and transformation photos, only with each client's permission.
+- [ ] **Client videos:** confirm each client is happy for their video to be on the website.
 - [ ] **Testimonials:** add real client reviews when available.
 - [ ] **Blog articles:** Jai should read the four starter articles and the myth/fact cards and approve the wording.

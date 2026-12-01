@@ -431,6 +431,31 @@
     syncUnits();
   }
 
+  /* ---------- Client video stories: tap to play, one at a time ---------- */
+  var stories = document.querySelectorAll(".story");
+  stories.forEach(function (story) {
+    var video = story.querySelector("video");
+    var play = story.querySelector(".story-play");
+    if (!video || !play) return;
+    play.addEventListener("click", function () {
+      video.controls = true;
+      var p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    });
+    video.addEventListener("play", function () {
+      story.classList.add("is-playing");
+      stories.forEach(function (other) {
+        var v = other.querySelector("video");
+        if (other !== story && v && !v.paused) v.pause();
+      });
+    });
+    video.addEventListener("ended", function () {
+      story.classList.remove("is-playing");
+      video.controls = false;
+      video.load(); // show the cover image again
+    });
+  });
+
   /* ---------- Footer year ---------- */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
