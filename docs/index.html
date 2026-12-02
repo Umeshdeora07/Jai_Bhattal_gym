@@ -44,9 +44,29 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <script>
+    /* Animations on, unless the device asks for reduced motion. Intro screen once per visit. */
+    (function (d) {
+      try {
+        if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        d.classList.add("motion");
+        if (!sessionStorage.getItem("jb-intro")) d.classList.add("intro");
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Intro screen (motion.js; shown once per visit) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <p class="loader-name">Jai Bhattal</p>
+      <p class="loader-sub">Online fitness &amp; nutrition coach</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
 
   <!-- ============ ANNOUNCEMENT ============ -->
   <div class="announce">
@@ -154,6 +174,14 @@
             <li>Team Boss Fitness Academy</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ STATEMENT ============ -->
+    <section class="statement" aria-label="The approach in one line">
+      <div class="container">
+        <p class="statement-kicker">The Jai Bhattal way</p>
+        <p class="statement-text">Real food from your own kitchen. Training that fits your life. A coach who checks in every week. <em>No shortcuts. No medicines.</em> Just results that last.</p>
       </div>
     </section>
 
@@ -415,6 +443,12 @@
         <p class="fine-print reveal">"My clients are my celebs!" These transformations and videos were shared by Jai's clients. Individual results vary with consistency, health and starting point.</p>
       </div>
     </section>
+
+    <!-- ============ BAND ============ -->
+    <div class="band" aria-hidden="true">
+      <div class="band-row"><span>Ghar ka khana <i>✦</i> No supplements <i>✦</i> No medicines <i>✦</i> Real results <i>✦</i></span><span>Ghar ka khana <i>✦</i> No supplements <i>✦</i> No medicines <i>✦</i> Real results <i>✦</i></span></div>
+      <div class="band-row outline"><span>Revised every 7th day <i>✦</i> India &amp; abroad <i>✦</i> Certified coach <i>✦</i></span><span>Revised every 7th day <i>✦</i> India &amp; abroad <i>✦</i> Certified coach <i>✦</i></span></div>
+    </div>
 
     <!-- ============ SPECIALTIES ============ -->
     <section class="section" id="specialties">
@@ -1070,5 +1104,10 @@
   </svg>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/SplitText.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
 </body>
 </html>

@@ -12,6 +12,8 @@ The website for **Jai Bhattal, Online Fitness & Nutrition Coach**: a fast, singl
 | `docs/index.html` | The whole page: all text and sections |
 | `docs/assets/css/styles.css` | Theme: colours, fonts, layout |
 | `docs/assets/js/main.js` | WhatsApp links, mobile menu, certificate viewer, form, calorie calculator |
+| `docs/assets/js/motion.js`, `docs/assets/css/motion.css` | Animations: intro screen, smooth scrolling, scroll effects (homepage only) |
+| `docs/assets/vendor/` | Animation libraries: GSAP 3.15.1 (ScrollTrigger, SplitText) and Lenis 1.3.30 |
 | `docs/blog/` | Blog list page and article pages (generated, see below) |
 | `docs/assets/img/blog/` | Blog header photos |
 | `tools/build_blog.py` | Builds the blog pages |
@@ -72,6 +74,28 @@ First check the domain is active: on 2 Dec 2026 the .com registry answered "no s
 3. In Google Sites, remove the custom domain from the old site (Settings → Custom domains).
 4. HTTPS switches on automatically. DNS changes can take from a few minutes up to 48 hours.
 5. Then change `og:image` in `docs/index.html` to the full address, `https://www.jaibhattal.com/assets/img/og-image.jpg`, so link previews always show the image.
+
+## Animations
+
+The homepage has an animation layer on top of the normal site (`docs/assets/js/motion.js` and `docs/assets/css/motion.css`):
+
+1. **Intro screen:** "Jai Bhattal" rises in and the screen lifts away (about 2.5 seconds). Shown once per visit, not on every page load.
+2. **Hero:** the headline slides up word by word and the sample-day card swings in; the hero shrinks slightly as you scroll past it.
+3. **Statement line:** "Real food from your own kitchen…" darkens word by word as you scroll.
+4. **Method photos** wipe open from the bottom.
+5. **How it works** (laptops): the section holds still while steps 1 to 4 light up in order. On phones the steps simply rise in.
+6. **Numbers count up:** client results (−25 kg, −14 kg) and the About timeline (5,000+).
+7. **Cursor and buttons** (mouse only): a circle follows the mouse and shows "Play" on videos and "View" on certificates; buttons pull slightly toward the mouse.
+8. **Moving text band** after Results, which speeds up when you scroll fast.
+9. **Smooth scrolling,** a header that hides on the way down and returns on the way up, and Jai's video floating against the About text.
+
+Good to know:
+
+- People whose phone or computer is set to **reduce motion** see the normal, still site.
+- If the animation files fail to load, the site still works; the intro screen and hero have a safety timer so nothing stays hidden.
+- **To switch all animations off,** delete the five `<script>` lines after `main.js` at the bottom of `docs/index.html` and the `motion.css` line in its `<head>` (the statement line and the band stay, as still text).
+- Libraries: GSAP is free to use under its [standard licence](https://gsap.com/standard-license), including on commercial sites; Lenis is MIT-licensed.
+- The blog pages do not use the animations.
 
 ## Calorie & protein calculator
 
