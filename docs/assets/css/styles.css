@@ -513,34 +513,72 @@ em { font-style: italic; }
 .spec:hover .spec-art::after { inset: 22px; border-color: rgba(242, 240, 234, 0.35); }
 .spec:hover h3 { color: var(--olive); }
 
-/* About */
-.about-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: clamp(36px, 6vw, 88px); align-items: center; }
-.about-quote {
-  position: relative; overflow: hidden;
-  padding: clamp(36px, 4.5vw, 60px);
-  border-radius: var(--radius-lg);
+/* About: Jai's intro video + story */
+.about-grid {
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-areas: "video head" "video copy"; grid-template-rows: auto 1fr;
+  column-gap: clamp(40px, 6vw, 96px); align-items: start;
+}
+.about-video { grid-area: video; justify-self: center; align-self: center; width: 100%; max-width: 350px; padding-right: 22px; box-sizing: content-box; }
+.about-head { grid-area: head; }
+.about-copy { grid-area: copy; }
+.about-video .story-frame {
+  aspect-ratio: 464 / 848; border-radius: var(--radius-lg);
+  box-shadow: 22px 22px 0 0 var(--olive), 0 30px 60px -40px rgba(43, 42, 37, 0.7);
+}
+.story.about-video:hover .story-frame {
+  transform: translate(-4px, -6px);
+  box-shadow: 30px 30px 0 0 var(--olive-deep), 0 40px 70px -40px rgba(43, 42, 37, 0.8);
+}
+.story.about-video figcaption { margin-top: 42px; text-align: center; }
+.about-video .story-play { width: 78px; height: 78px; }
+.about-video .story-play .icon { width: 28px; height: 28px; }
+/* subtitles: brand font, readable on the red curtain */
+.about-video video::cue { font-family: var(--sans); font-size: 15px; line-height: 1.35; background: rgba(43, 42, 37, 0.82); color: #fff; }
+
+.about-copy > p { color: var(--muted); margin-top: 18px; font-size: 17px; }
+.about-copy > p:first-child { margin-top: 26px; }
+
+.about-timeline {
+  list-style: none; margin: 36px 0 0; padding: 26px 0 0; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+}
+.about-timeline li { position: relative; display: grid; align-content: start; gap: 8px; }
+.about-timeline li::before {
+  content: ""; position: absolute; left: 0; top: -31px; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--bronze); box-shadow: 0 0 0 4px var(--cream);
+  transition: transform .4s var(--ease), background-color .3s ease;
+}
+.tl-when {
+  font-family: var(--serif); font-size: clamp(34px, 3.4vw, 46px); line-height: 1; color: var(--ink);
+  font-variant-numeric: lining-nums; transition: color .3s ease, transform .4s var(--ease);
+}
+.tl-what { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+.about-timeline li:hover::before { transform: scale(1.6); background: var(--olive); }
+.about-timeline li:hover .tl-when { color: var(--olive); transform: translateY(-3px); }
+
+.about-vision {
+  position: relative; overflow: hidden; margin: 34px 0 0; padding: clamp(24px, 3vw, 32px);
+  border-radius: var(--radius-lg); color: var(--cream);
   background:
     radial-gradient(90% 90% at 100% 0%, rgba(242, 240, 234, 0.14), transparent 55%),
     linear-gradient(150deg, var(--olive) 0%, var(--olive-ink) 100%);
-  color: var(--cream);
-  transition: transform .6s var(--ease);
+  transition: transform .6s var(--ease), box-shadow .6s var(--ease);
 }
-.about-quote:hover { transform: translateY(-6px); }
-.quote-mark { width: 38px; height: 38px; color: var(--sand); }
-.quote-text { margin-top: 18px; font-family: var(--serif); font-size: clamp(44px, 5vw, 68px); line-height: 1.02; }
-.quote-text em { font-weight: 400; }
-.quote-by { margin-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sand); }
-.stats {
-  margin: 40px 0 0; padding-top: 28px; border-top: 1px solid rgba(242, 240, 234, 0.22);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
-}
-.stats div { display: flex; flex-direction: column-reverse; }
-.stats dt { font-size: 12.5px; color: rgba(242, 240, 234, 0.75); line-height: 1.35; margin-top: 6px; }
-.stats dd { margin: 0; font-family: var(--serif); font-size: 46px; line-height: 1; }
+.about-vision:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.quote-mark { width: 30px; height: 30px; color: var(--sand); }
+.about-vision p { margin-top: 12px; font-family: var(--serif); font-size: clamp(24px, 2.4vw, 30px); line-height: 1.18; }
+.about-vision p em { font-weight: 400; }
+.about-vision .nw { white-space: nowrap; }
+.about-vision footer { margin-top: 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sand); }
+.about-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 
-.about-copy p:not(.kicker) { color: var(--muted); margin-top: 18px; font-size: 17px; }
-.about-copy h2 + p { margin-top: 26px; }
-.about-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 960px) {
+  .about-grid { grid-template-areas: "head" "video" "copy"; grid-template-rows: none; }
+  .story.about-video { max-width: 300px; margin-top: 36px; padding-right: 16px; align-self: start; }
+  .about-video .story-frame { box-shadow: 16px 16px 0 0 var(--olive), 0 30px 60px -40px rgba(43, 42, 37, 0.7); }
+  .story.about-video figcaption { margin-top: 34px; }
+}
 
 /* Reels */
 .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -854,7 +892,9 @@ a.reel:hover .reel-play { background: var(--cream); border-color: var(--cream); 
 
 /* Touch devices: no sticky hover states on cards */
 @media (hover: none) {
-  .card:hover, .plan:hover, a.reel:hover, .about-quote:hover { transform: none; box-shadow: none; }
+  .card:hover, .plan:hover, a.reel:hover, .about-vision:hover { transform: none; box-shadow: none; }
+  .about-timeline li:hover::before { transform: none; background: var(--bronze); }
+  .about-timeline li:hover .tl-when { transform: none; color: var(--ink); }
   a.reel:hover { background: var(--paper); border-color: var(--line-soft); }
   a.reel:hover .reel-tag { color: var(--bronze); }
   a.reel:hover h3 { color: var(--ink); }
@@ -960,7 +1000,8 @@ a.reel:hover .reel-play { background: var(--cream); border-color: var(--cream); 
   .calc-stat-val { font-size: 28px; }
   .foods ul { grid-template-columns: 1fr; }
   .bmi-scale { font-size: 10.5px; }
-  .stats dd { font-size: 38px; }
+  .about-timeline { gap: 12px; }
+  .tl-what { font-size: 12.5px; }
   .footer-grid { grid-template-columns: 1fr; gap: 30px; }
   .lb-prev { left: 6px; }
   .lb-next { right: 6px; }

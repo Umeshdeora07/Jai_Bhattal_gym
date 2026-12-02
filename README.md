@@ -15,7 +15,7 @@ The website for **Jai Bhattal, Online Fitness & Nutrition Coach**: a fast, singl
 | `docs/blog/` | Blog list page and article pages (generated, see below) |
 | `docs/assets/img/blog/` | Blog header photos |
 | `tools/build_blog.py` | Builds the blog pages |
-| `docs/assets/video/` | Client video stories (compressed) and their cover images |
+| `docs/assets/video/` | Jai's intro video, client video stories (compressed), subtitles and cover images |
 | `docs/assets/downloads/` | Free 7-day meal plan PDF and coaching plans PDF |
 | `docs/assets/img/certificates/` | Certificate images shown on the site |
 | `docs/assets/img/photos/` | Stock photos (hero and method cards) |
@@ -74,6 +74,12 @@ The blog lives in `docs/blog/`. The pages are built by `tools/build_blog.py`, wh
 - **After changing the homepage menu or footer:** run the script again so the blog pages pick up the change.
 - The four starter articles were drafted from published research (sources are listed at the end of each). Jai should read and approve them before going live.
 
+## Jai's intro video (About section)
+
+The About section opens with Jai's 1-minute intro video (`jai-intro.mp4`, about 3 MB, from the original 15 MB file) and its cover image `posters/jai-intro.jpg`. The About text follows what Jai says in the video: the 2015 doctor's doubt, his certifications, client wins, 5,000+ people and his vision ("no shortcuts, no medicines, more pain-free years").
+
+The video is in Hindi, so it plays with **English subtitles** from `docs/assets/video/jai-intro.en.vtt`. Visitors can switch them off with the CC button in the player. To fix a word, edit the text in that file; the time codes say when each line shows.
+
 ## Client video stories
 
 Three client videos play in the Results section ("In their own words"). They are compressed for the web (H.264/AAC, about 2–6 MB each) and only download when a visitor taps play.
@@ -124,7 +130,8 @@ These are written from the plans PDF, certificates and Instagram profile. Please
 - [ ] **Plan wording:** the plans now use Jai's own coaching-plans PDF (Dec 2026). Promises such as "feel the difference within 10 days" and the diabetes, fatty liver and ACL rehab support should stay worded as support alongside a doctor or physio, not as guaranteed outcomes.
 - [ ] **Credentials:** the site shows only certificates that were uploaded. Jai's PDFs also list ACE-FNS, NASM-CPT and AHA CPR & AED; upload those certificates (and the renewed ACE-CPT) so the site can show them.
 - [ ] **Sample day (hero):** the meals are an illustration of a home-food plan; Jai should approve them.
-- [ ] **Photos:** add a good photo of Jai (About section) and transformation photos, only with each client's permission.
+- [ ] **About section and intro video:** check the story wording and the "5,000+ people" figure with Jai. In the video Jai also mentions NASM and a client whose sugar of 450 became normal; the website text leaves those out (no NASM certificate uploaded yet, and the sugar line is a medical claim), but the video and its subtitles still say them.
+- [ ] **Photos:** add transformation photos, only with each client's permission.
 - [ ] **Client videos:** confirm each client is happy for their video to be on the website.
 - [ ] **Testimonials:** add real client reviews when available.
 - [ ] **Blog articles:** Jai should read the four starter articles and the myth/fact cards and approve the wording.
