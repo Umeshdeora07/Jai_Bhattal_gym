@@ -47,6 +47,26 @@ Repository → Settings → Pages → "Deploy from a branch" → choose the bran
 
 ## Connect jaibhattal.com (after the new site is approved)
 
+First check the domain is active: on 2 Dec 2026 the .com registry answered "no such domain" for jaibhattal.com, so it was not registered, had expired, or was on hold (for example, waiting for the owner to verify their email). Log in where it was bought and make sure it shows as active.
+
+**With GitHub Pages (no new account needed)**
+
+1. Repository → Settings → Pages → "Deploy from a branch" → choose the branch with the website and the `/docs` folder → Save.
+2. On the same page, type `www.jaibhattal.com` under "Custom domain" → Save.
+3. In the DNS settings where the domain was bought, delete the old records that point to Google Sites (`ghs.googlehosted.com`, or A records starting `216.239.`), keep any MX (email) records, and add:
+
+| Type | Name / Host | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `umeshdeora07.github.io` |
+
+4. When GitHub shows the domain check as passed, tick "Enforce HTTPS". DNS changes can take from a few minutes up to 48 hours.
+
+**With Netlify**
+
 1. In Netlify: Site settings → Domain management → Add `jaibhattal.com`. Netlify shows the DNS records to add.
 2. At the company where the domain was bought, open its DNS settings. Remove the records that point to Google Sites, and add the ones Netlify shows. Keep any MX (email) records.
 3. In Google Sites, remove the custom domain from the old site (Settings → Custom domains).
