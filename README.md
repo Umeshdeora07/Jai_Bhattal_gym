@@ -22,6 +22,7 @@ The website for **Jai Bhattal, Online Fitness & Nutrition Coach**: a fast, singl
 | `docs/assets/img/certificates/` | Certificate images shown on the site |
 | `docs/assets/img/photos/` | Stock photos (hero and method cards) |
 | `docs/assets/img/og-image.jpg` | Preview image when the link is shared on WhatsApp or social media |
+| `docs/CNAME`, `docs/robots.txt`, `docs/sitemap.xml` | The web address for GitHub Pages, and the files that help Google find every page (`sitemap.xml` is written by `tools/build_blog.py`) |
 | `instagram-screenshots/`, `photo_*.jpg`, `*.pdf` | Source material (not part of the site) |
 
 ## Preview on your computer
@@ -47,33 +48,42 @@ Then visit http://localhost:8000.
 
 Repository → Settings → Pages → "Deploy from a branch" → choose the branch and the `/docs` folder.
 
-## Connect jaibhattal.com (after the new site is approved)
+## Connect jaibhattal.com
 
-First check the domain is active: on 2 Dec 2026 the .com registry answered "no such domain" for jaibhattal.com, so it was not registered, had expired, or was on hold (for example, waiting for the owner to verify their email). Log in where it was bought and make sure it shows as active.
+**Status on 4 Dec 2026:** jaibhattal.com is registered at **GoDaddy** (name servers `ns61.domaincontrol.com` and `ns62.domaincontrol.com`). It still shows GoDaddy's parked page: `@` points to GoDaddy's own addresses (`13.248.243.5`, `76.223.105.230`) and `www` points to `@`. It is not connected to this website yet.
+
+The site is already set up for this address: `docs/CNAME` holds `www.jaibhattal.com`, and the link previews, Google settings (`canonical`), `robots.txt` and `sitemap.xml` all use `https://www.jaibhattal.com`.
 
 **With GitHub Pages (no new account needed)**
 
 1. Repository → Settings → Pages → "Deploy from a branch" → choose the branch with the website and the `/docs` folder → Save.
 2. On the same page, type `www.jaibhattal.com` under "Custom domain" → Save.
-3. In the DNS settings where the domain was bought, delete the old records that point to Google Sites (`ghs.googlehosted.com`, or A records starting `216.239.`), keep any MX (email) records, and add:
+3. In GoDaddy: My Products → jaibhattal.com → **DNS**.
+   - Under **Forwarding**, delete any domain forwarding.
+   - Under **DNS Records**, delete the `A` record(s) for `@` (they show `Parked` or `13.248.243.5` / `76.223.105.230`).
+   - Edit the `CNAME` record for `www`: change its value from `@` to `umeshdeora07.github.io`.
+   - Add the four `A` records below. Leave `NS`, `SOA`, `_domainconnect` and any `MX` (email) records as they are.
 
-| Type | Name / Host | Value |
-| --- | --- | --- |
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| CNAME | `www` | `umeshdeora07.github.io` |
+| Type | Name | Value | TTL |
+| --- | --- | --- | --- |
+| A | `@` | `185.199.108.153` | 1 hour |
+| A | `@` | `185.199.109.153` | 1 hour |
+| A | `@` | `185.199.110.153` | 1 hour |
+| A | `@` | `185.199.111.153` | 1 hour |
+| CNAME | `www` | `umeshdeora07.github.io` | 1 hour |
 
-4. When GitHub shows the domain check as passed, tick "Enforce HTTPS". DNS changes can take from a few minutes up to 48 hours.
+4. Back in GitHub Pages, wait until the domain check shows as passed, then tick **Enforce HTTPS**. DNS changes usually show within an hour, and can take up to 48 hours. `jaibhattal.com` then forwards to `www.jaibhattal.com` automatically.
+5. Optional, recommended: verify the domain in your GitHub account (Settings → Pages → "Add a domain") so no other GitHub account can use it.
 
 **With Netlify**
 
-1. In Netlify: Site settings → Domain management → Add `jaibhattal.com`. Netlify shows the DNS records to add.
-2. At the company where the domain was bought, open its DNS settings. Remove the records that point to Google Sites, and add the ones Netlify shows. Keep any MX (email) records.
-3. In Google Sites, remove the custom domain from the old site (Settings → Custom domains).
-4. HTTPS switches on automatically. DNS changes can take from a few minutes up to 48 hours.
-5. Then change `og:image` in `docs/index.html` to the full address, `https://www.jaibhattal.com/assets/img/og-image.jpg`, so link previews always show the image.
+1. In Netlify: Site settings → Domain management → Add `www.jaibhattal.com`. Netlify shows the DNS records to add.
+2. In GoDaddy's DNS page, delete the parked `A` records and any forwarding, and add the records Netlify shows. Keep any MX (email) records.
+3. HTTPS switches on automatically. DNS changes can take from a few minutes up to 48 hours.
+
+**After it is live:** add the site in Google Search Console (search.google.com/search-console) and submit `https://www.jaibhattal.com/sitemap.xml` so Google finds every page.
+
+If the address ever changes, update `SITE` in `tools/build_blog.py` and rerun it, then change the same address in `docs/index.html` (`og:url`, `og:image`, `canonical`, and `url` and `image` in the JSON-LD), `docs/robots.txt` and `docs/CNAME`.
 
 ## Animations
 
@@ -114,7 +124,7 @@ The percentages, protein ranges and food list are at the top of the calculator c
 
 The blog lives in `docs/blog/`. The pages are built by `tools/build_blog.py`, which copies the menu, footer and icons from `docs/index.html`, so the blog always matches the homepage.
 
-- **Add or edit an article:** edit the `POSTS` list in `tools/build_blog.py`, put a 1600×1000 header photo at `docs/assets/img/blog/<slug>.jpg`, then run `python3 tools/build_blog.py`.
+- **Add or edit an article:** edit the `POSTS` list in `tools/build_blog.py`, put a 1600×1000 header photo at `docs/assets/img/blog/<slug>.jpg`, then run `python3 tools/build_blog.py`. It also rewrites `docs/sitemap.xml`, so new articles reach Google.
 - **After changing the homepage menu or footer:** run the script again so the blog pages pick up the change.
 - The four starter articles were drafted from published research (sources are listed at the end of each). Jai should read and approve them before going live.
 

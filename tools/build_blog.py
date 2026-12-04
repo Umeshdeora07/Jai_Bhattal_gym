@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 BLOG = DOCS / "blog"
+SITE = "https://www.jaibhattal.com"  # the live address; used for link previews, Google and the sitemap
 PUBLISHED = ("2026-11-30", "30 November 2026")
 BYLINE = "Jai Bhattal Coaching"
 
@@ -250,7 +251,9 @@ FOOTER = relink(between(home, "<!-- ============ FOOTER ============ -->", "<!--
 ICONS = between(home, "<!-- ============ ICONS ============ -->", '<script src="assets/js/main.js"')
 
 
-def page(title, description, image, body, json_ld):
+def page(title, description, image, body, json_ld, path):
+    image = SITE + image.replace("..", "", 1)  # link previews need the full address
+    url = f"{SITE}/{path}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -263,11 +266,13 @@ def page(title, description, image, body, json_ld):
   <meta property="og:type" content="article">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(description)}">
+  <meta property="og:url" content="{url}">
   <meta property="og:image" content="{image}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="canonical" href="{url}">
   <link rel="stylesheet" href="../assets/css/styles.css">
   <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
 </head>
@@ -341,7 +346,9 @@ def build():
         "../assets/img/og-image.jpg",
         index_body,
         {"@context": "https://schema.org", "@type": "Blog", "name": "Jai Bhattal Blog",
-         "blogPost": [{"@type": "BlogPosting", "headline": p["plain_title"], "url": p["slug"] + ".html"} for p in POSTS]},
+         "url": f"{SITE}/blog/",
+         "blogPost": [{"@type": "BlogPosting", "headline": p["plain_title"], "url": f"{SITE}/blog/{p['slug']}.html"} for p in POSTS]},
+        "blog/",
     ), encoding="utf-8")
 
     # Articles
@@ -412,10 +419,24 @@ def build():
             {"@context": "https://schema.org", "@type": "BlogPosting", "headline": post["plain_title"],
              "description": post["dek"], "datePublished": PUBLISHED[0],
              "author": {"@type": "Organization", "name": BYLINE},
-             "image": f"../assets/img/blog/{post['slug']}.jpg"},
+             "url": f"{SITE}/blog/{post['slug']}.html",
+             "image": f"{SITE}/assets/img/blog/{post['slug']}.jpg"},
+            f"blog/{post['slug']}.html",
         ), encoding="utf-8")
         print(f"wrote blog/{post['slug']}.html ({post['minutes']} min read)")
     print("wrote blog/index.html")
+
+    # Sitemap for Google: the homepage, the blog index and every article
+    pages = [("", "1.0"), ("blog/", "0.8")] + [(f"blog/{p['slug']}.html", "0.7") for p in POSTS]
+    urls = "\n".join(
+        f"  <url><loc>{SITE}/{path}</loc><lastmod>{PUBLISHED[0]}</lastmod><priority>{prio}</priority></url>"
+        for path, prio in pages
+    )
+    (DOCS / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n</urlset>\n", encoding="utf-8")
+    print("wrote sitemap.xml")
 
 
 if __name__ == "__main__":
