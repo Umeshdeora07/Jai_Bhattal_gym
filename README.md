@@ -50,7 +50,7 @@ Repository → Settings → Pages → "Deploy from a branch" → choose the bran
 
 ## Connect jaibhattal.com
 
-**Status on 4 Dec 2026:** jaibhattal.com is registered at **GoDaddy** (name servers `ns61.domaincontrol.com` and `ns62.domaincontrol.com`). It still shows GoDaddy's parked page: `@` points to GoDaddy's own addresses (`13.248.243.5`, `76.223.105.230`) and `www` points to `@`. It is not connected to this website yet.
+**Status: live since 4 Dec 2026.** https://www.jaibhattal.com is served by GitHub Pages from the branch `claude/charming-rubin-yiagbr`, folder `/docs`, with a free Let's Encrypt HTTPS certificate. `jaibhattal.com` redirects to `www`. The domain is registered at **GoDaddy**, and its DNS is set as in the table below. Anything pushed to that branch goes live within a minute or two.
 
 The site is already set up for this address: `docs/CNAME` holds `www.jaibhattal.com`, and the link previews, Google settings (`canonical`), `robots.txt` and `sitemap.xml` all use `https://www.jaibhattal.com`.
 
