@@ -273,7 +273,11 @@
       egg: [["Eggs, 2 whole", 12], ["Paneer, 100 g", 18], ["Soya chunks, 30 g dry", 15],
             ["Milk, 1 glass (250 ml)", 8], ["Dal, 1 katori cooked", 7], ["Dahi, 1 bowl (200 g)", 6]],
       nonveg: [["Chicken breast, 100 g cooked", 31], ["Eggs, 2 whole", 12], ["Paneer, 100 g", 18],
-            ["Soya chunks, 30 g dry", 15], ["Dal, 1 katori cooked", 7], ["Dahi, 1 bowl (200 g)", 6]]
+            ["Soya chunks, 30 g dry", 15], ["Dal, 1 katori cooked", 7], ["Dahi, 1 bowl (200 g)", 6]],
+      // Plant foods only: no milk, dahi, paneer or eggs
+      vegan: [["Soya chunks, 30 g dry", 15], ["Tofu (firm), 100 g", 12], ["Besan chilla (40 g besan)", 9],
+            ["Rajma/chole, 1 katori cooked", 8], ["Soy milk, 1 glass (250 ml)", 8], ["Dal, 1 katori cooked", 7],
+            ["Peanuts, 30 g", 7], ["Roasted chana, 30 g", 6]]
     };
 
     var out = {};
@@ -411,6 +415,7 @@
         "Goal: " + goal.label,
         "Me: " + (sex === "male" ? "Male" : "Female") + ", " + age + " years, " + heightText + ", " + weightText,
         "Activity: " + ACTIVITY[calcForm.elements.activity.value],
+        "Food: " + calcForm.querySelector('input[name="cfood"]:checked').nextElementSibling.textContent,
         "Daily calories: about " + fmt(target) + " kcal",
         "Protein: " + pLow + "–" + pHigh + " g a day",
         "BMI: " + bmi.toFixed(1) + " (" + bmiCategory(bmi) + ")",

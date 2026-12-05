@@ -116,7 +116,7 @@ The "Free tool" section works out daily calories, protein, BMI and a healthy wei
 | Calories | Mifflin-St Jeor equation × activity level; fat loss = 80% of maintenance (never below 1,200 kcal for women or 1,500 for men, and never above maintenance); muscle gain = 110% |
 | BMI categories | Indian consensus cut-offs (Misra et al., 2009): healthy 18.5–22.9, overweight 23–24.9, obese 25+ |
 | Protein | International Society of Sports Nutrition range, 1.4–2.0 g per kg; uses a healthy reference weight (BMI 25) for people above it |
-| Food list | Approximate protein per serving of common Indian foods |
+| Food list | Approximate protein per serving of common Indian foods, with a separate list for each food preference: vegetarian, eggetarian, non-veg and vegan (plant foods only) |
 
 The percentages, protein ranges and food list are at the top of the calculator code in `docs/assets/js/main.js` (`GOALS` and `FOODS`).
 
